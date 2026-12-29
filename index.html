@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kan ik het nog goedmaken met Inge?</title>
+  <style>
+    :root {
+      --bg1: #fffc00;
+      --bg2: #ff6b6b;
+      --card: #141418;
+      --ink: #ffffff;
+      --muted: #b8b8c7;
+      --accent: #00e5ff;
+      --opt: #22222b;
+      --opt-border: #353542;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(155deg, var(--bg1), var(--bg2));
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .phone {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .38);
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 252, 0, 0.14);
+      color: var(--bg1);
+      border: 1px solid rgba(255, 252, 0, 0.35);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .bar { height: 7px; background: #2b2b35; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--bg1), var(--accent)); transition: width .28s ease; }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; line-height: 1.2; }
+    p.sub { color: var(--muted); margin: 0 0 18px; font-size: .92rem; line-height: 1.4; }
+    .q { font-weight: 700; font-size: 1.02rem; margin-bottom: 12px; line-height: 1.35; }
+    button.opt {
+      width: 100%;
+      text-align: left;
+      background: var(--opt);
+      color: var(--ink);
+      border: 1px solid var(--opt-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: transform .1s ease, border-color .15s ease, background .15s ease;
+    }
+    button.opt:hover { border-color: var(--bg1); background: #2a2a36; }
+    button.opt:active { transform: scale(0.985); }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .offer {
+      background: #1f1f28;
+      border: 1px solid #353542;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all .15s ease;
+    }
+    .offer.selected {
+      border-color: var(--bg1);
+      background: rgba(255, 252, 0, 0.14);
+      color: var(--bg1);
+    }
+    .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      min-width: 130px;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 12px;
+      font-weight: 800;
+      font-size: .92rem;
+      cursor: pointer;
+      background: var(--bg1);
+      color: #111;
+      transition: transform .1s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn.cyan { background: var(--accent); color: #091216; }
+    .btn.sec { background: #2d2d38; color: #fff; }
+    .result { text-align: center; }
+    .score { font-size: 3rem; font-weight: 900; color: var(--bg1); line-height: 1; margin: 6px 0; }
+    .verdict { font-size: 1rem; margin: 6px 0 12px; line-height: 1.4; }
+    .chip {
+      display: inline-block;
+      background: #23232e;
+      color: var(--accent);
+      font-size: .82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 105px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid #353542;
+      padding: 10px;
+      background: #1b1b22;
+      color: #fff;
+      font-size: .86rem;
+      resize: none;
+    }
+    .copied {
+      color: var(--accent);
+      font-size: .82rem;
+      min-height: 18px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .float-emoji {
+      position: fixed;
+      font-size: 1.8rem;
+      pointer-events: none;
+      animation: floatUp 1.1s ease-out forwards;
+      z-index: 99;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-90px) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="badge">👻 Snapchat Story Quiz</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <h1>Kan ik het nog goedmaken met Inge?</h1>
+    <p class="sub">Officiële test door Gijsbert (buiten medeweten van Mammie).</p>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const vragen = [
+      {
+        q: "1. Waarom zei Mammie 'ABSOLUUT NIET' tegen bier met Inge?",
+        opts: [
+          ["Omdat Inge een slechte invloed is", 3, "🚨"],
+          ["Omdat de tap kapot was", 0, "🛠️"],
+          ["Omdat Gijsbert om 21:00 thuis moest zijn", 1, "🕘"]
+        ]
+      },
+      {
+        q: "2. Met wie mocht Gijsbert wél dronken worden en gek doen?",
+        opts: [
+          ["Delano (die is zo'n lieve jongen)", 3, "😇"],
+          ["De buurman op de hoek", 0, "🤷"],
+          ["Niemand, alleen ranja", 1, "🧃"]
+        ]
+      },
+      {
+        q: "3. Wat is de beste openingszin om het goed te maken met Inge?",
+        opts: [
+          ["'Mammie zegt dat jij gevaarlijk gezellig bent'", 3, "🔥"],
+          ["'Mijn wifi viel uit'", 0, "📵"],
+          ["'Delano dwong mij'", 2, "😂"]
+        ]
+      },
+      {
+        q: "4. Hoe laat moet Gijsbert uiterlijk binnen zijn als het tóch gezellig wordt?",
+        opts: [
+          ["Officieel 21:00, stiekem 02:30", 3, "🤫"],
+          ["19:30 na het journaal", 0, "📺"],
+          ["Alleen als de zon weer opkomt", 2, "🌅"]
+        ]
+      },
+      {
+        q: "5. Hoe streng is het oordeel van Inge over het Mammie-incident?",
+        opts: [
+          ["Valt mee, zolang het eerste rondje van Gijsbert is", 3, "🍻"],
+          ["Direct geblokkeerd op Snapchat", 0, "🚫"],
+          ["Alleen te redden met een goed excuus", 2, "🙏"]
+        ]
+      },
+      {
+        q: "6. Wie moet er absoluut NIET mee op het goedmaak-borreltje?",
+        opts: [
+          ["Mammie (anders wordt het 21:00 uur)", 3, "🏃"],
+          ["De barkeeper", 0, "🍺"],
+          ["Een bittergarnituur", 0, "🍟"]
+        ]
+      }
+    ];
+
+    const aanbiedingen = [
+      "🍻 Eerste rondje",
+      "🍟 Bittergarnituur",
+      "🥙 Kapsalon",
+      "💐 Bos bloemen",
+      "📸 Snap-excuses",
+      "🏠 Na Peize afterparty bij Gijsbert thuis"
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let selectedOffer = aanbiedingen[0];
+    let lastResult = { pct: 0, verdict: "" };
+
+    const app = document.getElementById("app");
+    const fill = document.getElementById("fill");
+
+    function popEmoji(emoji, x, y) {
+      const el = document.createElement("div");
+      el.className = "float-emoji";
+      el.textContent = emoji;
+      el.style.left = (x - 14) + "px";
+      el.style.top = (y - 14) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function render() {
+      const totalSteps = vragen.length + 1;
+      fill.style.width = Math.min(100, (idx / totalSteps) * 100) + "%";
+
+      if (idx < vragen.length) {
+        const item = vragen[idx];
+        app.innerHTML =
+          `<div class="q">${item.q}</div>` +
+          item.opts.map(([t, p, em]) =>
+            `<button class="opt" onclick="pick(event, ${p}, '${em}')">${t}</button>`
+          ).join("");
+      } else if (idx === vragen.length) {
+        app.innerHTML = `
+          <div class="q">7. Kies jouw ultieme goedmaak-aanbod voor Inge:</div>
+          <div class="offer-grid">
+            ${aanbiedingen.map(o =>
+              `<button class="offer ${o === selectedOffer ? 'selected' : ''}" onclick="chooseOffer('${o}')">${o}</button>`
+            ).join("")}
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="showResult()">Bekijk uitslag</button>
+          </div>
+        `;
+      } else {
+        const pct = Math.round((score / (vragen.length * 3)) * 100);
+        const verdict = pct >= 75
+          ? "Nog helemaal te redden! Inge is officieel 'gevaarlijk gezellig'."
+          : pct >= 45
+          ? "Op het randje. Zorg dat Mammie dit niet leest."
+          : "Kansloos zonder Delano als getuige en dubbele bitterballen.";
+        lastResult = { pct, verdict };
+        const snapText = `Inge-goedmaker score: ${pct}% (${verdict}) | Aanbod: ${selectedOffer} | Gijsbert mocht wel met Delano dronken worden, maar niet met Inge 😅`;
+
+        app.innerHTML = `
+          <div class="result">
+            <div class="chip">Aanbod: ${selectedOffer}</div>
+            <div class="score">${pct}%</div>
+            <div class="verdict">${verdict}</div>
+            <textarea id="snapBox" readonly>${snapText}</textarea>
+            <div class="copied" id="copiedMsg"></div>
+            <div class="actions">
+              <button class="btn" onclick="copySnap()">Kopieer Snap-tekst</button>
+              <button class="btn cyan" onclick="downloadCard()">Download Story (PNG)</button>
+            </div>
+            <div class="actions">
+              <button class="btn sec" onclick="restart()">Opnieuw spelen</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.pick = (ev, p, em) => {
+      score += p;
+      popEmoji(em, ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2);
+      idx++;
+      setTimeout(render, 120);
+    };
+
+    window.chooseOffer = (o) => {
+      selectedOffer = o;
+      render();
+    };
+
+    window.showResult = () => {
+      idx++;
+      render();
+    };
+
+    window.restart = () => {
+      idx = 0;
+      score = 0;
+      selectedOffer = aanbiedingen[0];
+      render();
+    };
+
+    window.copySnap = () => {
+      const el = document.getElementById("snapBox");
+      el.select();
+      navigator.clipboard?.writeText(el.value);
+      document.getElementById("copiedMsg").textContent = "Gekopieerd! Plak 'm zo in Snapchat.";
+    };
+
+    window.downloadCard = () => {
+      const { pct, verdict } = lastResult;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#fffc00");
+      grad.addColorStop(1, "#ff6b6b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = "#141418";
+      ctx.beginPath();
+      ctx.roundRect(90, 320, 900, 1220, 64);
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "bold 44px system-ui, sans-serif";
+      ctx.fillText("SNAPCHAT STORY QUIZ", 540, 440);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 66px system-ui, sans-serif";
+      ctx.fillText("Goedmaken met Inge?", 540, 560);
+
+      ctx.fillStyle = "#fffc00";
+      ctx.font = "900 210px system-ui, sans-serif";
+      ctx.fillText(pct + "%", 540, 840);
+
+      ctx.fillStyle = "#d9d9e6";
+      ctx.font = "600 44px system-ui, sans-serif";
+      wrapText(ctx, verdict, 540, 960, 760, 60);
+
+      ctx.fillStyle = "#262632";
+      ctx.beginPath();
+      ctx.roundRect(180, 1180, 720, 110, 36);
+      ctx.fill();
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "bold 42px system-ui, sans-serif";
+      ctx.fillText("Aanbod: " + selectedOffer, 540, 1250);
+
+      ctx.fillStyle = "#9b9bad";
+      ctx.font = "500 36px system-ui, sans-serif";
+      ctx.fillText("Van Gijsbert • Met Delano mocht het wel", 540, 1440);
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = "inge-goedmaker-story.png";
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }, "image/png");
+    };
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line, x, y);
+          line = words[n] + " ";
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, y);
+    }
+
+    render();
+  </script>
+</body>
+</html>
